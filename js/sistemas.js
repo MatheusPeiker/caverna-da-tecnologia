@@ -178,15 +178,17 @@ function boot(){
   }
   function say(label, detail){ log('<b>'+esc(label)+'</b> · '+esc(detail), label+' · '+detail); }
 
+  let forceNarrow = false;
   function fit(){
     const w = vp.clientWidth; if(!w) return;
-    const narrow = w < 560;
+    const narrow = forceNarrow || w < 560;
     const W = narrow ? 400 : Math.max(760, w), H = narrow ? 700 : 600;
     const k = Math.min(1, w / W);
     site.style.width = W + 'px'; site.style.height = H + 'px';
     site.style.transform = k < 1 ? 'scale(' + k + ')' : 'none';
     vp.style.height = Math.round(H * k) + 'px';
     site.classList.toggle('is-narrow', narrow);
+    site.style.left = (narrow && w > W*k + 1) ? Math.round((w - W*k)/2) + 'px' : '0px';
   }
 
   function initBuilder(el){
@@ -196,15 +198,15 @@ function boot(){
       group.addEventListener('click', e=>{
         const b = e.target.closest('button[data-v]'); if(!b || S[key]===b.dataset.v) return;
         $$('button[data-v]', group).forEach(x=>x.setAttribute('aria-pressed', x===b ? 'true' : 'false'));
-        S[key] = b.dataset.v; after(); syncCta(true);
+        S[key] = b.dataset.v; after(); syncCta(true); C.sfx('tick'); C.emit('sb:touch', key);
       });
     }
     single($('#sbSeg'), 'seg', ()=>{ S.variant = variantOf(S.name); render(['nav','hero','seg','goal'], true); say('segmento: '+SEGS[S.seg].label, SEGS[S.seg].secName+' montado'); site.scrollTo({top:0, behavior:C.reduced?'auto':'smooth'}); });
     single($('#sbGoal'), 'goal', ()=>{ render(['nav','hero','goal'], true); say('objetivo: '+GOALS[S.goal].label, 'botão principal virou "'+ctaLabel()+'"'); });
-    single(sw, 'color', ()=>{ paint(); say('cor: '+color().name, 'botões, logo e destaques repintados'); });
+    single(sw, 'color', ()=>{ C.emit('sb:color', color().hex); paint(); say('cor: '+color().name, 'botões, logo e destaques repintados'); });
     const inp = $('#sbName'); let deb;
     inp.addEventListener('input', ()=>{
-      S.name = inp.value; bindText(); syncCta(true);
+      S.name = inp.value; bindText(); syncCta(true); C.emit('sb:touch', 'name');
       const v = variantOf(S.name);
       if(S.seg==='restaurante' && v!==S.variant){ S.variant = v; render(['hero','seg'], true); say('nome parece '+(v==='padaria'?'padaria':v==='pizza'?'pizzaria':'restaurante'), 'cardápio trocado'); }
       else S.variant = v;
@@ -214,6 +216,22 @@ function boot(){
     say('modelo '+SEGS[S.seg].label+' carregado', 'menu, cardápio e botão de WhatsApp');
     fit();
     if(window.ResizeObserver){ new ResizeObserver(fit).observe(vp); } else window.addEventListener('resize', fit);
+    const dev = $('#sbDev');
+    if(dev){
+      dev.addEventListener('click', ()=>{
+        forceNarrow = !forceNarrow;
+        dev.setAttribute('aria-pressed', forceNarrow ? 'true' : 'false');
+        dev.querySelector('span').textContent = forceNarrow ? 'Ver no computador' : 'Ver no celular';
+        C.sfx('tick');
+        const br = dev.closest('.sb-browser');
+        if(C.reduced || !br.animate){ fit(); return; }
+        br.animate([{transform:'perspective(1400px) rotateY(0deg)'},{transform:'perspective(1400px) rotateY(80deg)', opacity:.3}], {duration:200, easing:'ease-in'}).finished.then(()=>{
+          fit();
+          br.animate([{transform:'perspective(1400px) rotateY(-80deg)', opacity:.3},{transform:'perspective(1400px) rotateY(0deg)', opacity:1}], {duration:320, easing:'cubic-bezier(.2,.8,.3,1.2)'});
+        });
+        say(forceNarrow ? 'tela de celular' : 'tela de computador', forceNarrow ? 'menu vira botão, tudo em uma coluna' : 'menu completo no topo');
+      });
+    }
   }
 
   /* =================== PASSOS =================== */
@@ -463,6 +481,7 @@ function boot(){
       if(focus) t.focus();
       t.scrollIntoView({block:'nearest', inline:'nearest', behavior:C.reduced?'auto':'smooth'});
       pjCta(t.id);
+      C.emit('pj:tab', t);
       if(t.id==='pjTab-rpg') startTimer(); else stopTimer();
       if(t.id!=='pjTab-ita'){ try{ window.speechSynthesis && speechSynthesis.cancel(); }catch(e){} }
     }
@@ -509,13 +528,13 @@ function boot(){
     if(AU.running) return;
     AU.running = true; AU.done = false;
     const btn = $('#auRun'); btn.disabled = true; btn.querySelector('span').textContent = 'Rodando...';
-    auTable();
+    auTable(); C.emit('au:start');
     $('#auSide').innerHTML = '<p class="au-q tnum" id="auProg">0/8<span>notas analisadas</span></p><div class="au-msg" id="auMsg"><span class="au-to">Mensagem redigida</span><div class="au-bubble"><span class="muted">Nenhuma nota vencida até agora.</span></div></div>';
     const step = C.reduced ? 0 : 350; let drafts = 0, cnt = {ok:0,hoje:0,late:0}, lateSum = 0;
     function run(i){
       if(i >= INV.length) return finish();
       const row = $('#auRow'+i), st = $('#auSt'+i), r = INV[i];
-      row.classList.add('scan'); st.textContent = 'verificando'; st.className = 'st busy';
+      row.classList.add('scan'); st.textContent = 'verificando'; st.className = 'st busy'; C.emit('au:scan', row);
       const doIt = ()=>{
         row.classList.remove('scan');
         let cls, txt;
@@ -525,13 +544,14 @@ function boot(){
         if(cls==='late'){
           drafts++;
           $('#auMsg').innerHTML = '<span class="au-to">Mensagem redigida '+drafts+' de 3 · para '+esc(r.cli)+'</span><div class="au-bubble'+(C.reduced?'':' fresh')+'">'+esc(draft(r))+'</div>';
+          C.sfx('plim'); C.emit('au:late', row);
         }
         if(step) later(()=>run(i+1), 90); else run(i+1);
       };
       if(step) later(doIt, step); else doIt();
     }
     function finish(){
-      AU.running = false; AU.done = true;
+      AU.running = false; AU.done = true; C.emit('au:done'); C.sfx('done');
       btn.disabled = false; btn.querySelector('span').textContent = 'Rodar de novo';
       const max = 8;
       const sum = document.createElement('div'); sum.className = 'au-sum';

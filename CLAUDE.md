@@ -4,7 +4,10 @@ Site estático: `index.html` + scripts em `js/`. Publicado na Vercel a partir da
 
 ## Marca
 - O nome é **Caverna da Tech** (não "Caverna da Tecnologia").
-- Símbolo: entrada de caverna verde com uma fogueira em pixels (laranja #FFA62B, lima #C8FF4D). Cores do site em `:root` no `<style>`.
+- Logo: caverna com cérebro neon (metade orgânica, metade circuito) e o nome em prata com TECH verde inclinado. Arquivos em `img/` (símbolo, logo completa, favicon, imagem de compartilhamento) e vídeo da abertura em `video/`.
+- Paleta: fundo preto (#050706), verde neon (#2BDC74), prata nos títulos (gradiente `--chrome`). Tudo em `:root` no `<style>`.
+- Fonte da marca: Orbitron (embutida). Títulos: Big Shoulders Display. Texto: Schibsted Grotesk.
+- Animações ficam em `js/efeitos.js` e no bloco de CSS "CAVERNA DA TECH: brilho, movimento e marca". Toda animação nova precisa respeitar `prefers-reduced-motion`.
 - O e-mail não aparece no site. Contato só pelo WhatsApp.
 
 ## Segurança (não quebre isso)

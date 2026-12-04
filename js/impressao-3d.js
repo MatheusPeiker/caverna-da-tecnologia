@@ -644,7 +644,10 @@
     cancelAnimationFrame(Dd.raf);
     if(C.reduced){ Dd.grow=1; resDraw(); return; }
     Dd.grow=0; let t0=performance.now();
-    const step=now=>{ Dd.grow=Math.min(1,(now-t0)/1100); resDraw(); if(Dd.grow<1) Dd.raf=requestAnimationFrame(step); };
+    const tag=document.querySelector('#p3ResWrap .res-tag'), N=40;
+    const step=now=>{ Dd.grow=Math.min(1,(now-t0)/1600); resDraw();
+      if(tag){ if(Dd.grow<1){ tag.textContent='imprimindo · camada '+Math.max(1,Math.round(Dd.grow*N))+'/'+N; tag.classList.add('printing'); } else { tag.textContent='Arraste para girar'; tag.classList.remove('printing'); C.sfx('done'); } }
+      if(Dd.grow<1) Dd.raf=requestAnimationFrame(step); };
     Dd.raf=requestAnimationFrame(step);
   }
 
