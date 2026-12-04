@@ -261,27 +261,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #view-inicio .bench .go svg{width:18px;height:18px;transition:transform .2s}
 #view-inicio .bench:hover .go svg{transform:translateX(4px)}
 #view-inicio .mini{height:190px;border-radius:var(--r-m);background:var(--bg);border:1px solid var(--line);position:relative;overflow:hidden}
-#view-inicio .bench:nth-child(3) .mini{height:220px}
+#view-inicio .bench:nth-child(3) .mini{height:236px}
 @media (max-width:900px){#view-inicio .bench:nth-child(n){grid-column:span 12}#view-inicio .bench:nth-child(3){grid-template-columns:1fr}}
 
-/* mini: código vira tela */
-#view-inicio .mini-code{position:absolute;inset:14px auto 14px 14px;width:46%;font-family:var(--font-mono);font-size:.72rem;line-height:1.7;color:var(--muted);white-space:pre;overflow:hidden}
-#view-inicio .mini-code .k{color:var(--accent)}
-#view-inicio .mini-ui{position:absolute;right:14px;top:14px;bottom:14px;width:44%;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);padding:10px;display:grid;grid-template-rows:14px 1fr 26px;gap:8px}
-#view-inicio .mini-ui i{display:block;border-radius:4px;background:var(--line);transform-origin:left;animation:grow 3.6s ease-in-out infinite}
-#view-inicio .mini-ui .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-#view-inicio .mini-ui .g i:nth-child(2){animation-delay:.25s}#view-inicio .mini-ui .g i:nth-child(3){animation-delay:.5s}#view-inicio .mini-ui .g i:nth-child(4){animation-delay:.75s}
-#view-inicio .mini-ui .cta{background:var(--accent);animation-delay:1s}
-@keyframes grow{0%,62%{transform:scaleX(1);opacity:1}74%{transform:scaleX(1);opacity:0}75%{transform:scaleX(0);opacity:.2}100%{transform:scaleX(1);opacity:1}}
 /* mini: impressora */
 #view-inicio .mini-printer canvas{width:100%;height:100%}
-/* mini: horas */
-#view-inicio .mini-hours{position:absolute;inset:18px;display:grid;align-content:center;gap:14px}
-#view-inicio .mini-hours .row{display:grid;grid-template-columns:96px 1fr 60px;align-items:center;gap:12px;font-size:.85rem;color:var(--muted)}
-#view-inicio .mini-hours .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
-#view-inicio .mini-hours .bar i{display:block;height:100%;border-radius:7px;background:var(--muted);width:var(--w);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-#view-inicio .mini-hours .row.ai .bar i{background:var(--accent)}
-#view-inicio .mini-hours .row b{color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
 
 
 .final-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:clamp(28px,5vw,56px);border-radius:var(--r-l);background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--accent) 22%,var(--surface)) 0%,var(--surface) 55%);border:1px solid var(--line)}
@@ -499,6 +483,93 @@ html.intro #view-inicio .hero-sym img,html.intro-fly #view-inicio .hero-sym img{
 #view-treinamento .lx .a.in{opacity:1;transform:none}
 #view-treinamento .lx .tag-ex{font-size:.75rem;color:var(--muted)}
 
+/* =============== CARDS DA HOME: as três minis =============== */
+/* site se montando a partir de um pedido */
+.mx-win{position:absolute;inset:12px;display:grid;grid-template-rows:28px minmax(0,1fr);border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);overflow:hidden}
+.mx-bar{display:flex;align-items:center;gap:8px;padding:0 8px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.mx-dots{display:flex;gap:4px;flex:none}
+.mx-dots i{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+.mx-addr{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:19px;padding:0 9px;border-radius:999px;background:var(--bg);font-family:var(--font-mono);font-size:.66rem;white-space:nowrap;overflow:hidden}
+.mx-lock{width:10px;height:10px;flex:none;color:var(--accent);display:none}
+.mx-prompt{color:var(--accent);overflow:hidden}
+.mx-prompt::after{content:"";display:inline-block;width:.5em;height:1em;margin-left:1px;vertical-align:-.15em;background:var(--accent);animation:caret .6s steps(1) infinite}
+.mx-url{display:none;color:var(--text)}
+.mini-site.s1 .mx-prompt{display:none}
+.mini-site.s1 .mx-url,.mini-site.s1 .mx-lock{display:inline-block}
+.mx-ok{flex:none;padding:2px 7px;border-radius:99px;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);opacity:0;transform:scale(.6);transition:opacity .25s ease,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.mini-site.s1 .mx-ok{opacity:1;transform:none}
+.mx-page{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:9px 11px 10px;min-height:0}
+.mx-nav{display:flex;align-items:center;gap:7px;opacity:0;transform:translateY(-8px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.mx-nav b{width:16px;height:16px;margin-right:6px;border-radius:4px;background:var(--accent)}
+.mx-nav i{width:26px;height:4px;border-radius:2px;background:var(--line-strong)}
+.mx-nav span{margin-left:auto;width:34px;height:12px;border-radius:999px;background:var(--accent)}
+.mini-site.s2 .mx-nav{opacity:1;transform:none}
+.mx-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:10px;align-items:center;min-height:0}
+.mx-copy{display:grid;gap:6px;align-content:center}
+.mx-copy i{display:block;height:9px;border-radius:3px;background:var(--text);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.mx-copy .mx-h1{width:92%}
+.mx-copy .mx-h2{width:68%;transition-delay:.1s}
+.mx-copy .mx-p{width:84%;height:5px;background:var(--muted);transition-delay:.2s}
+.mini-site.s3 .mx-copy i{transform:none}
+.mx-cta{justify-self:start;display:inline-flex;align-items:center;gap:5px;margin-top:4px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.66rem;font-weight:700;opacity:0;transform:scale(.4);transition:opacity .2s ease,transform .4s cubic-bezier(.3,1.7,.5,1),box-shadow .3s ease}
+.mx-cta svg{width:11px;height:11px}
+.mini-site.s6 .mx-cta{opacity:1;transform:none;box-shadow:0 0 14px var(--glow)}
+.mini-site.s8 .mx-cta{animation:ctaPress .5s ease}
+@keyframes ctaPress{30%{transform:scale(.86)}70%{transform:scale(1.08);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent),0 0 24px var(--glow)}}
+.mx-car{opacity:0;transform:translateX(44px);transition:opacity .3s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.mx-car svg{width:100%;height:auto;max-height:72px}
+.mx-car .body{fill:var(--accent)}
+.mx-car .glass{fill:var(--bg);opacity:.6}
+.mx-car .wheel{fill:var(--surface-2);stroke:var(--text);stroke-width:2.5}
+.mini-site.s4 .mx-car{opacity:1;transform:none}
+.mx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.mx-cards i{height:20px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .3s ease,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.mx-cards i:nth-child(2){transition-delay:.08s}
+.mx-cards i:nth-child(3){transition-delay:.16s}
+.mini-site.s5 .mx-cards i{opacity:1;transform:none}
+.mx-cursor{position:absolute;left:0;top:0;z-index:4;width:18px;height:18px;opacity:0;transform:translate(var(--cx,300px),var(--cy,170px));transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .2s ease}
+.mx-cursor svg{width:100%;height:100%;fill:#FFFFFF;stroke:#050706;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));transition:transform .12s ease}
+.mini-site.s7 .mx-cursor{opacity:1}
+.mini-site.s8 .mx-cursor svg{transform:scale(.82)}
+.mx-chat{position:absolute;right:10px;bottom:8px;z-index:3;max-width:62%;display:grid;gap:1px;padding:6px 9px;border-radius:10px 10px 3px 10px;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 18%,var(--surface));color:var(--text);font-size:.66rem;line-height:1.3;box-shadow:0 10px 24px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(8px) scale(.8);transform-origin:bottom right;transition:opacity .3s ease,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.mx-chat b{font-size:.56rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.mini-site.s8 .mx-chat{opacity:1;transform:none}
+.mx-lead{position:absolute;right:22px;top:48px;z-index:5;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.7rem;font-weight:700;box-shadow:0 0 18px var(--glow);opacity:0;transform:translateY(-6px) scale(.6);transition:opacity .25s ease,transform .4s cubic-bezier(.3,1.7,.5,1)}
+.mini-site.s9 .mx-lead{opacity:1;transform:none}
+.mini-site.fade .mx-page>*,.mini-site.fade .mx-chat,.mini-site.fade .mx-lead,.mini-site.fade .mx-cursor,.mini-site.fade .mx-ok{opacity:0!important;transition:opacity .35s ease!important}
+
+/* treinamento: a mesma tarefa sem IA e com IA */
+.mini-train{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:14px 16px}
+#view-inicio .bench:nth-child(3) .mini.mini-train{height:auto;min-height:236px}
+@media (max-width:520px){.mt-task{width:100%}.mt-list li{grid-template-columns:minmax(80px,36%) minmax(0,1fr) 58px;gap:8px;font-size:.7rem}}
+.mt-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mt-task{margin-right:auto;font-size:.8rem;font-weight:700;color:var(--text)}
+.mt-sw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-strong);border-radius:999px;font-size:.68rem;font-weight:700}
+.mt-sw b{position:relative;z-index:1;padding:4px 10px;text-align:center;color:var(--muted);transition:color .3s ease}
+.mt-sw i{position:absolute;top:2px;bottom:2px;left:2px;width:calc(50% - 2px);border-radius:999px;background:var(--line-strong);transition:transform .45s cubic-bezier(.3,1.4,.5,1),background-color .3s ease,box-shadow .3s ease}
+.mini-train .mt-sw .a{color:var(--text)}
+.mini-train.ai .mt-sw i{transform:translateX(100%);background:var(--accent);box-shadow:0 0 14px var(--glow)}
+.mini-train.ai .mt-sw .a{color:var(--muted)}
+.mini-train.ai .mt-sw .b{color:var(--accent-ink)}
+.mt-clock{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:.82rem;color:var(--text);font-variant-numeric:tabular-nums}
+.mt-clock svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
+.mt-hand{transform-origin:12px 12px;animation:spin 1s linear infinite;animation-play-state:paused}
+.mini-train.run .mt-hand{animation-play-state:running}
+.mini-train.ai .mt-clock svg{stroke:var(--accent)}
+.mini-train.ai .mt-time{color:var(--accent)}
+.mt-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:center}
+.mt-list li{display:grid;grid-template-columns:minmax(96px,30%) minmax(0,1fr) 62px;align-items:center;gap:10px;font-size:.75rem;color:var(--muted)}
+.mt-list i{height:9px;border-radius:5px;background:var(--line);overflow:hidden}
+.mt-list b{display:block;height:100%;width:var(--w,0%);border-radius:5px;background:var(--muted);transition:width var(--d,.6s) linear}
+.mini-train.ai .mt-list b{background:var(--accent);box-shadow:0 0 10px var(--glow)}
+.mt-list em{font-style:normal;font-family:var(--font-mono);font-size:.7rem;text-align:right;color:var(--text)}
+.mt-list li.ok em{color:var(--accent)}
+.mt-list li.ok em::before{content:"\2713  "}
+.mt-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mt-free{padding:4px 11px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.76rem;font-weight:800;box-shadow:0 0 18px var(--glow);opacity:0;transform:scale(.5);transition:opacity .25s ease,transform .45s cubic-bezier(.3,1.7,.5,1)}
+.mini-train.free .mt-free{opacity:1;transform:none}
+.mt-note{flex:1;min-width:150px;font-size:.68rem;line-height:1.35;color:var(--muted)}
+
 @media (prefers-reduced-motion:reduce){
   html.js :is(.sec-head,.step,.final-cta,.lrow,.orow,.offers-head,.cred-award,.pj-tabs,#view-impressao-3d .fact,#view-inicio .bench,#view-inicio .award,#view-inicio .stat,#view-inicio .ask){opacity:1!important;animation:none!important}
   .lantern{display:none}
@@ -608,9 +679,21 @@ html.intro #view-inicio .hero-sym img,html.intro-fly #view-inicio .hero-sym img{
       </div>
       <div class="benches">
         <a class="bench" href="#sistemas">
-          <div class="mini" aria-hidden="true">
-            <div class="mini-code" id="miniCode"></div>
-            <div class="mini-ui"><i></i><div class="g"><i></i><i></i><i></i><i></i></div><i class="cta"></i></div>
+          <div class="mini mini-site" id="miniSite" aria-hidden="true">
+            <div class="mx-win">
+              <div class="mx-bar"><span class="mx-dots"><i></i><i></i><i></i></span><span class="mx-addr"><svg class="mx-lock" viewBox="0 0 24 24"><use href="#sis-lock"/></svg><span class="mx-prompt"></span><span class="mx-url">seminovos.com.br</span></span><span class="mx-ok">no ar</span></div>
+              <div class="mx-page">
+                <div class="mx-nav"><b></b><i></i><i></i><i></i><span></span></div>
+                <div class="mx-hero">
+                  <div class="mx-copy"><i class="mx-h1"></i><i class="mx-h2"></i><i class="mx-p"></i><span class="mx-cta"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Chamar</span></div>
+                  <div class="mx-car"><svg viewBox="0 0 120 52" aria-hidden="true"><path class="body" d="M6 38 12 27Q16 20 27 19L50 16Q62 15 73 22L87 29 105 31Q114 32 114 39V43H6Z"/><path class="glass" d="M30 21 49 18.5 51 28H27ZM55 18.5Q63 18.5 71 23.5L76 28H56Z"/><circle class="wheel" cx="30" cy="43" r="7.5"/><circle class="wheel" cx="91" cy="43" r="7.5"/></svg></div>
+                </div>
+                <div class="mx-cards"><i></i><i></i><i></i></div>
+              </div>
+              <span class="mx-chat"><b>Novo cliente</b>Oi! O SUV ainda está disponível?</span>
+            </div>
+            <span class="mx-cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8.2-6 1.4 3.4 6.9-2.8 1.4-3.4-7L5 18z"/></svg></span>
+            <span class="mx-lead"><b class="mx-n">+1</b> <span class="mx-nl">cliente hoje</span></span>
           </div>
           <div><h3>Sites e sistemas</h3><p>Sites que levam o cliente até o seu WhatsApp e sistemas que fazem sozinhos o trabalho repetitivo da sua empresa.</p></div>
           <span class="go">Montar a prévia do meu site <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -622,12 +705,15 @@ html.intro #view-inicio .hero-sym img,html.intro-fly #view-inicio .hero-sym img{
         </a>
         <a class="bench" href="#treinamento">
           <div><h3>Treinamento em IA</h3><p>Treino equipes para usar IA no trabalho do dia a dia: relatórios, propostas, atendimento, planilhas e conteúdo. Cada pessoa sai com modelos prontos para as próprias tarefas.</p><p style="margin-top:18px"><span class="go">Calcular o tempo que minha equipe ganha <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></p></div>
-          <div class="mini" aria-hidden="true">
-            <div class="mini-hours" id="miniHours">
-              <div class="row"><span>Sem IA</span><div class="bar"><i style="--w:90%"></i></div><b>2h20</b></div>
-              <div class="row ai"><span>Com IA</span><div class="bar"><i style="--w:39%"></i></div><b>1h</b></div>
-              <p class="small muted">Relatório mensal: exemplo do fluxo ensinado nas turmas. O tempo varia conforme a equipe.</p>
-            </div>
+          <div class="mini mini-train" id="miniTrain" aria-hidden="true">
+            <div class="mt-top"><span class="mt-task">Relatório mensal</span><span class="mt-sw"><b class="a">Sem IA</b><b class="b">Com IA</b><i></i></span><span class="mt-clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path class="mt-hand" d="M12 12V6.2"/></svg><b class="mt-time">0h00</b></span></div>
+            <ul class="mt-list">
+              <li><span>Juntar os dados</span><i><b></b></i><em>0 min</em></li>
+              <li><span>Montar as tabelas</span><i><b></b></i><em>0 min</em></li>
+              <li><span>Escrever a análise</span><i><b></b></i><em>0 min</em></li>
+              <li><span>Revisar</span><i><b></b></i><em>0 min</em></li>
+            </ul>
+            <div class="mt-foot"><span class="mt-free">1h20 de volta</span><span class="mt-note">Exemplo do fluxo ensinado nas turmas. O tempo varia conforme a equipe.</span></div>
           </div>
         </a>
       </div>
@@ -2167,6 +2253,7 @@ html.intro #view-inicio .hero-sym img,html.intro-fly #view-inicio .hero-sym img{
 
 
 <script src="js/inicio.js"></script>
+<script src="js/minis.js"></script>
 <script src="js/efeitos.js"></script>
 </body>
 </html>

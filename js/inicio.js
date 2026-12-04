@@ -1,7 +1,7 @@
 /* ================= INÍCIO ================= */
 (function(){
   const C = window.Caverna;
-  let raf = null, printerRaf = null, codeTimer = null;
+  let raf = null;
 
   /* ---- nome impresso em camadas ---- */
   function NamePrinter(stage, canvas){
@@ -136,63 +136,12 @@
     return {start, stop(){ cancelAnimationFrame(raf); raf = null; }};
   }
 
-  /* ---- mini impressora (bancada 3D) ---- */
-  function miniPrinter(canvas){
-    const ctx = canvas.getContext('2d'); let W,H,dpr; let t0=0;
-    function size(){ const r = canvas.getBoundingClientRect(); dpr = Math.min(devicePixelRatio||1,2); W=r.width; H=r.height; canvas.width=W*dpr; canvas.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-    function frame(t){
-      if(!t0) t0=t; const cyc = ((t-t0)/5200)%1;
-      const acc=C.cssVar('--accent'), line=C.cssVar('--line'), txt=C.cssVar('--muted');
-      ctx.clearRect(0,0,W,H);
-      const bedY = H-34, cx = W/2;
-      // estrutura
-      ctx.strokeStyle = line; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx-110,bedY+16); ctx.lineTo(cx+110,bedY+16); ctx.moveTo(cx+100,bedY+16); ctx.lineTo(cx+100,18); ctx.stroke();
-      ctx.fillStyle = line; ctx.fillRect(cx-90,bedY,180,6);
-      // peça: chaveiro (retângulo arredondado com furo) crescendo
-      const layers = 22, h = 70, w = 120, lh = h/layers;
-      const p = Math.min(1, cyc/0.82); const n = Math.floor(p*layers);
-      for(let i=0;i<n;i++){
-        const y = bedY - (i+1)*lh; const inset = i>layers-6 ? (i-(layers-6))*2.4 : 0;
-        ctx.fillStyle = acc; ctx.globalAlpha = .55 + .45*(i%2);
-        ctx.fillRect(cx-w/2+inset, y, w-inset*2, lh-0.8);
-      }
-      ctx.globalAlpha = 1;
-      const headY = bedY - (n+1)*lh - 4; const hx = cx - w/2 + ((t/7)% w);
-      ctx.strokeStyle = line; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx-100,headY-18); ctx.lineTo(cx+100,headY-18); ctx.stroke();
-      ctx.fillStyle = C.cssVar('--text'); ctx.fillRect(hx-12, headY-30, 24, 20); ctx.beginPath(); ctx.moveTo(hx-5,headY-10); ctx.lineTo(hx+5,headY-10); ctx.lineTo(hx,headY-2); ctx.fill();
-      ctx.fillStyle = txt; ctx.font = '500 11px "JetBrains Mono", monospace'; ctx.fillText(Math.round(p*100)+'%', 12, 20);
-      printerRaf = requestAnimationFrame(frame);
-    }
-    size();
-    return { start(){ if(C.reduced){ t0=1; frame(1+5200*0.9); cancelAnimationFrame(printerRaf); return;} cancelAnimationFrame(printerRaf); printerRaf = requestAnimationFrame(frame); }, stop(){ cancelAnimationFrame(printerRaf); }, size };
-  }
-
-  /* ---- mini código ---- */
-  const CODE = [
-    ['<span class="k">prompt</span> "site de seminovos,'],
-    ['  filtro por parcela"'],
-    [''],
-    ['<span class="k">→</span> layout gerado'],
-    ['<span class="k">→</span> estoque conectado'],
-    ['<span class="k">→</span> botão WhatsApp'],
-    ['<span class="k">→</span> no ar ✓']
-  ];
-  function miniCode(el){
-    let i = CODE.length;
-    function tick(){ i = (i+1) % (CODE.length+4); el.innerHTML = CODE.slice(0, Math.min(i, CODE.length)).map(l=>l[0]).join('\n'); }
-    if(C.reduced){ el.innerHTML = CODE.map(l=>l[0]).join('\n'); return; }
-    clearInterval(codeTimer); codeTimer = setInterval(tick, 650); tick();
-  }
-
-  let np, mp;
+  let np;
   C.onView('inicio', {
     init(el){
       const stage = el.querySelector('#nameStage'), cv = el.querySelector('#nameCanvas');
       if(!cv.getContext){ stage.classList.add('no-canvas'); }
       np = NamePrinter(stage, cv);
-      mp = miniPrinter(el.querySelector('#miniPrinter'));
-      window.addEventListener('resize', ()=>{ if(!mp) return; mp.size(); if(C.reduced && C.current==='inicio') mp.start(); });
-      C.onSkin.push(()=>{ if(mp && C.reduced && C.current==='inicio') mp.start(); });
       el.querySelectorAll('[data-go]').forEach(b=> b.addEventListener('click', ()=>{
         C.sfx('tick');
         C.go(b.dataset.go, {intent:b.dataset.intent});
@@ -200,12 +149,12 @@
       C.bindWa(el);
     },
     enter(el){
-      const go = ()=>{ np.start(); mp.size(); mp.start(); miniCode(el.querySelector('#miniCode')); };
+      const go = ()=>{ np.start(); };
       if(document.fonts && document.fonts.load){
         const fonte = Promise.race([document.fonts.load('900 100px Orbitron'), new Promise(r=>setTimeout(r,1500))]);
         Promise.all([fonte, C.introDone || Promise.resolve()]).then(go);
       } else (C.introDone || Promise.resolve()).then(go);
     },
-    leave(){ np && np.stop(); mp && mp.stop(); clearInterval(codeTimer); }
+    leave(){ np && np.stop(); }
   });
 })();
