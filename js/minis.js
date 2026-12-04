@@ -23,8 +23,16 @@
   /* ---------------- Sites e sistemas ---------------- */
   function MiniSite(el){
     const prompt = $('.mx-prompt', el), cta = $('.mx-cta', el), n = $('.mx-n', el), nl = $('.mx-nl', el);
-    const TXT = 'site de seminovos que chama no WhatsApp';
-    let timers = [], on = false, leads = 0;
+    const url = $('.mx-url', el), msg = $('.mx-msg', el), ic = $('.mx-ic', el);
+    /* um negócio diferente a cada volta */
+    const BIZ = [
+      {p:'site da padaria com encomenda',  u:'suapadaria.com.br', m:'Oi! Dá pra encomendar um bolo pra sábado?', d:'M5 11h14l-1.6 8H6.6z M6.5 11a5.5 5 0 0 1 11 0 M12 6V4'},
+      {p:'site da clínica com agendamento', u:'suaclinica.com.br', m:'Oi! Tem horário amanhã de manhã?', d:'M12 20s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.5 2.4C19.5 15.6 12 20 12 20z M8 12h2l1-2 2 4 1-2h2'},
+      {p:'site da loja com catálogo',       u:'sualoja.com.br',    m:'Oi! Ainda tem esse no tamanho M?', d:'M5 8h14l-1 12H6z M9 8V6.5a3 3 0 0 1 6 0V8'},
+      {p:'site da empresa com orçamento',   u:'suaempresa.com.br', m:'Oi! Pode me mandar um orçamento?', d:'M4 8h16v11H4z M9 8V5.5h6V8 M4 13h16 M11 13v2h2v-2'}
+    ];
+    let timers = [], on = false, leads = 0, bi = -1, TXT = '';
+    function pick(){ bi = (bi + 1) % BIZ.length; const b = BIZ[bi]; TXT = b.p; url.textContent = b.u; msg.textContent = b.m; ic.setAttribute('d', b.d); }
     const later = (fn, ms)=>timers.push(setTimeout(fn, ms));
     const S = k=>el.classList.add('s' + k);
     const clear = ()=>{ timers.forEach(clearTimeout); timers = []; };
@@ -32,7 +40,7 @@
     function aim(){ const a = el.getBoundingClientRect(), b = cta.getBoundingClientRect(); el.style.setProperty('--cx', Math.round(b.left - a.left + b.width*.55) + 'px'); el.style.setProperty('--cy', Math.round(b.top - a.top + b.height*.4) + 'px'); }
     function reset(){ clear(); el.className = 'mini mini-site'; prompt.textContent = ''; home(); }
     function cycle(){
-      reset();
+      reset(); pick();
       let i = 0;
       const type = ()=>{ i++; prompt.textContent = TXT.slice(0, i); if(i < TXT.length) later(type, 34); else later(build, 380); };
       later(type, 350);
@@ -46,7 +54,7 @@
       later(()=>el.classList.add('fade'), 5700);
       later(()=>{ if(on) cycle(); }, 6200);
     }
-    function still(){ reset(); prompt.textContent = TXT; n.textContent = '+1'; [1,2,3,4,5,6,8,9].forEach(S); }
+    function still(){ reset(); bi = -1; pick(); prompt.textContent = TXT; n.textContent = '+1'; [1,2,3,4,5,6,8,9].forEach(S); }
     return {
       play(){ if(on) return; on = true; if(R) still(); else cycle(); },
       pause(){ if(!on) return; on = false; clear(); }

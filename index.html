@@ -516,12 +516,9 @@ html.intro #view-inicio .hero-sym img,html.intro-fly #view-inicio .hero-sym img{
 .mini-site.s6 .mx-cta{opacity:1;transform:none;box-shadow:0 0 14px var(--glow)}
 .mini-site.s8 .mx-cta{animation:ctaPress .5s ease}
 @keyframes ctaPress{30%{transform:scale(.86)}70%{transform:scale(1.08);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent),0 0 24px var(--glow)}}
-.mx-car{opacity:0;transform:translateX(44px);transition:opacity .3s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.mx-car svg{width:100%;height:auto;max-height:72px}
-.mx-car .body{fill:var(--accent)}
-.mx-car .glass{fill:var(--bg);opacity:.6}
-.mx-car .wheel{fill:var(--surface-2);stroke:var(--text);stroke-width:2.5}
-.mini-site.s4 .mx-car{opacity:1;transform:none}
+.mx-img{display:grid;place-items:center;width:100%;height:100%;min-height:46px;max-height:76px;border-radius:8px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 35%,var(--surface)));opacity:0;transform:translateX(44px) scale(.9);transition:opacity .3s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.mx-img svg{width:44%;max-width:40px;height:auto;fill:none;stroke:var(--accent-ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mini-site.s4 .mx-img{opacity:1;transform:none}
 .mx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .mx-cards i{height:20px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);opacity:0;transform:translateY(8px) scale(.9);transition:opacity .3s ease,transform .35s cubic-bezier(.3,1.5,.5,1)}
 .mx-cards i:nth-child(2){transition-delay:.08s}
@@ -681,16 +678,16 @@ html.intro #view-inicio .hero-sym img,html.intro-fly #view-inicio .hero-sym img{
         <a class="bench" href="#sistemas">
           <div class="mini mini-site" id="miniSite" aria-hidden="true">
             <div class="mx-win">
-              <div class="mx-bar"><span class="mx-dots"><i></i><i></i><i></i></span><span class="mx-addr"><svg class="mx-lock" viewBox="0 0 24 24"><use href="#sis-lock"/></svg><span class="mx-prompt"></span><span class="mx-url">seminovos.com.br</span></span><span class="mx-ok">no ar</span></div>
+              <div class="mx-bar"><span class="mx-dots"><i></i><i></i><i></i></span><span class="mx-addr"><svg class="mx-lock" viewBox="0 0 24 24"><use href="#sis-lock"/></svg><span class="mx-prompt"></span><span class="mx-url"></span></span><span class="mx-ok">no ar</span></div>
               <div class="mx-page">
                 <div class="mx-nav"><b></b><i></i><i></i><i></i><span></span></div>
                 <div class="mx-hero">
                   <div class="mx-copy"><i class="mx-h1"></i><i class="mx-h2"></i><i class="mx-p"></i><span class="mx-cta"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg>Chamar</span></div>
-                  <div class="mx-car"><svg viewBox="0 0 120 52" aria-hidden="true"><path class="body" d="M6 38 12 27Q16 20 27 19L50 16Q62 15 73 22L87 29 105 31Q114 32 114 39V43H6Z"/><path class="glass" d="M30 21 49 18.5 51 28H27ZM55 18.5Q63 18.5 71 23.5L76 28H56Z"/><circle class="wheel" cx="30" cy="43" r="7.5"/><circle class="wheel" cx="91" cy="43" r="7.5"/></svg></div>
+                  <div class="mx-img"><svg viewBox="0 0 24 24"><path class="mx-ic" d=""/></svg></div>
                 </div>
                 <div class="mx-cards"><i></i><i></i><i></i></div>
               </div>
-              <span class="mx-chat"><b>Novo cliente</b>Oi! O SUV ainda está disponível?</span>
+              <span class="mx-chat"><b>Novo cliente</b><span class="mx-msg"></span></span>
             </div>
             <span class="mx-cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8.2-6 1.4 3.4 6.9-2.8 1.4-3.4-7L5 18z"/></svg></span>
             <span class="mx-lead"><b class="mx-n">+1</b> <span class="mx-nl">cliente hoje</span></span>
